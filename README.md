@@ -17,6 +17,7 @@ Features:
 - JWT (`jsonwebtoken`)
 - Password hashing (`bcryptjs`)
 - Swagger (`swagger-ui-express`, `swagger-jsdoc`)
+- OpenTelemetry (OTLP gRPC exporter)
 
 ## Installation
 
@@ -34,6 +35,8 @@ Create `.env` in the project root:
 PORT=3001
 JWT_SECRET=supersecretkey
 DB_FILE=database.sqlite
+OTEL_SERVICE_NAME=trae-nodejs-api
+OTEL_EXPORTER_OTLP_ENDPOINT=http://172.15.3.56:4317
 ```
 
 ### 3) Seed the database
@@ -200,3 +203,28 @@ Open Swagger UI:
 - `GET /docs-api` → `http://localhost:3001/docs-api`
 
 You can also try the APIs directly from the Swagger page.
+
+## OpenTelemetry
+
+This project sends traces to an OTLP gRPC collector.
+
+### Configuration
+
+Set these env vars (already included in `.env`):
+
+- `OTEL_EXPORTER_OTLP_ENDPOINT` (default: `http://172.15.1.100:4317`)
+- `OTEL_SERVICE_NAME` (default: `sample-nodejs-api`)
+- `OTEL_SERVICE_VERSION` (optional)
+
+### How it works
+
+OpenTelemetry is bootstrapped before the server starts via Node’s `--import` flag:
+
+- Start script loads: `src/otel.js`
+- Then starts: `src/index.js`
+
+### Run
+
+```bash
+npm start
+```
